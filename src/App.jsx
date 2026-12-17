@@ -20,6 +20,10 @@ function App() {
     })
   }
 
+  function handleReset() {
+    setSelection({})
+  }
+
   const rows = useMemo(
     () =>
       catalog.categories.map((category) => ({
@@ -56,7 +60,12 @@ function App() {
             />
           ))}
         </div>
-        <Summary rows={rows} totals={totals} compatibility={compatibility} />
+        <Summary
+          rows={rows}
+          totals={totals}
+          compatibility={compatibility}
+          onReset={handleReset}
+        />
       </main>
     </div>
   )

@@ -2,7 +2,7 @@ import CompatibilityAlerts from './CompatibilityAlerts'
 import { formatPrice } from '../utils/format'
 import { VAT_RATE } from '../utils/pricing'
 
-function Summary({ rows, totals, compatibility }) {
+function Summary({ rows, totals, compatibility, onReset }) {
   const selectedCount = rows.filter((row) => row.item).length
 
   return (
@@ -53,6 +53,15 @@ function Summary({ rows, totals, compatibility }) {
           <dd className="font-bold text-indigo-700">{formatPrice(totals.total)}</dd>
         </div>
       </dl>
+
+      <button
+        type="button"
+        onClick={onReset}
+        disabled={selectedCount === 0}
+        className="mt-5 w-full rounded-md border border-red-200 px-3 py-2 text-sm font-semibold text-red-600 transition hover:bg-red-50 disabled:cursor-not-allowed disabled:border-slate-200 disabled:text-slate-300 disabled:hover:bg-transparent"
+      >
+        Reset configuration
+      </button>
     </aside>
   )
 }
