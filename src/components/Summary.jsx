@@ -1,7 +1,8 @@
+import CompatibilityAlerts from './CompatibilityAlerts'
 import { formatPrice } from '../utils/format'
 import { VAT_RATE } from '../utils/pricing'
 
-function Summary({ rows, totals, estimatedPower }) {
+function Summary({ rows, totals, compatibility }) {
   const selectedCount = rows.filter((row) => row.item).length
 
   return (
@@ -30,8 +31,13 @@ function Summary({ rows, totals, estimatedPower }) {
       </ul>
 
       <p className="mt-3 text-xs text-slate-500">
-        Estimated consumption: <span className="font-semibold">{estimatedPower} W</span>
+        Estimated consumption:{' '}
+        <span className="font-semibold">{compatibility.estimatedPower} W</span>
       </p>
+
+      <div className="mt-3">
+        <CompatibilityAlerts issues={compatibility.issues} />
+      </div>
 
       <dl className="mt-4 space-y-1 border-t border-slate-200 pt-4 text-sm">
         <div className="flex justify-between">

@@ -56,7 +56,7 @@ function App() {
             />
           ))}
         </div>
-        <Summary rows={rows} totals={totals} estimatedPower={compatibility.estimatedPower} />
+        <Summary rows={rows} totals={totals} compatibility={compatibility} />
       </main>
     </div>
   )
