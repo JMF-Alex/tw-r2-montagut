@@ -1,13 +1,18 @@
-import { useMemo, useState } from 'react'
+import { useMemo } from 'react'
 import catalog from './data/components.json'
 import Header from './components/Header'
 import CategorySection from './components/CategorySection'
 import Summary from './components/Summary'
+import SavedConfigs from './components/SavedConfigs'
+import { useLocalStorage } from './hooks/useLocalStorage'
 import { calculateTotals } from './utils/pricing'
 import { checkCompatibility } from './utils/compatibility'
 
+const MAX_SAVED_CONFIGS = 3
+
 function App() {
-  const [selection, setSelection] = useState({})
+  const [selection, setSelection] = useLocalStorage('pc-configurator:selection', {})
+  const [savedConfigs, setSavedConfigs] = useLocalStorage('pc-configurator:saved', [])
 
   function handleSelect(categoryId, itemId) {
     setSelection((current) => {
@@ -22,6 +27,13 @@ function App() {
 
   function handleReset() {
     setSelection({})
+  }
+
+  function handleSaveConfig(name) {
+    setSavedConfigs((current) => {
+      if (current.length >= MAX_SAVED_CONFIGS) return current
+      return [...current, { id: Date.now().toString(), name, selection }]
+    })
   }
 
   const rows = useMemo(
@@ -51,6 +63,12 @@ function App() {
       <Header />
       <main className="mx-auto grid max-w-7xl grid-cols-1 gap-6 px-4 py-6 sm:px-6 lg:grid-cols-[1fr_22rem] lg:items-start lg:px-8">
         <div className="space-y-6">
+          <SavedConfigs
+            configs={savedConfigs}
+            maxConfigs={MAX_SAVED_CONFIGS}
+            hasSelection={Object.keys(selection).length > 0}
+            onSave={handleSaveConfig}
+          />
           {catalog.categories.map((category) => (
             <CategorySection
               key={category.id}
