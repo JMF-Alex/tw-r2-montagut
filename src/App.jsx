@@ -36,6 +36,15 @@ function App() {
     })
   }
 
+  function handleLoadConfig(configId) {
+    const config = savedConfigs.find((saved) => saved.id === configId)
+    if (config) setSelection(config.selection)
+  }
+
+  function handleDeleteConfig(configId) {
+    setSavedConfigs((current) => current.filter((saved) => saved.id !== configId))
+  }
+
   const rows = useMemo(
     () =>
       catalog.categories.map((category) => ({
@@ -68,6 +77,8 @@ function App() {
             maxConfigs={MAX_SAVED_CONFIGS}
             hasSelection={Object.keys(selection).length > 0}
             onSave={handleSaveConfig}
+            onLoad={handleLoadConfig}
+            onDelete={handleDeleteConfig}
           />
           {catalog.categories.map((category) => (
             <CategorySection
