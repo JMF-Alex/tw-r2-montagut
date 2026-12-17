@@ -1,7 +1,9 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import catalog from './data/components.json'
 import Header from './components/Header'
 import CategorySection from './components/CategorySection'
+import Summary from './components/Summary'
+import { calculateTotals } from './utils/pricing'
 
 function App() {
   const [selection, setSelection] = useState({})
@@ -17,7 +19,19 @@ function App() {
     })
   }
 
-  const selectedCount = Object.keys(selection).length
+  const rows = useMemo(
+    () =>
+      catalog.categories.map((category) => ({
+        category,
+        item: category.items.find((item) => item.id === selection[category.id]) ?? null,
+      })),
+    [selection],
+  )
+
+  const totals = useMemo(
+    () => calculateTotals(rows.filter((row) => row.item).map((row) => row.item)),
+    [rows],
+  )
 
   return (
     <div className="min-h-screen bg-slate-100 text-slate-800">
@@ -33,12 +47,7 @@ function App() {
             />
           ))}
         </div>
-        <aside className="rounded-xl bg-white p-5 shadow-sm lg:sticky lg:top-6">
-          <h2 className="text-lg font-semibold">Summary</h2>
-          <p className="mt-1 text-sm text-slate-500">
-            {selectedCount} of {catalog.categories.length} parts selected.
-          </p>
-        </aside>
+        <Summary rows={rows} totals={totals} />
       </main>
     </div>
   )
