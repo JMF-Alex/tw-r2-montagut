@@ -1,7 +1,7 @@
 import { formatPrice } from '../utils/format'
 import { VAT_RATE } from '../utils/pricing'
 
-function Summary({ rows, totals }) {
+function Summary({ rows, totals, estimatedPower }) {
   const selectedCount = rows.filter((row) => row.item).length
 
   return (
@@ -28,6 +28,10 @@ function Summary({ rows, totals }) {
           </li>
         ))}
       </ul>
+
+      <p className="mt-3 text-xs text-slate-500">
+        Estimated consumption: <span className="font-semibold">{estimatedPower} W</span>
+      </p>
 
       <dl className="mt-4 space-y-1 border-t border-slate-200 pt-4 text-sm">
         <div className="flex justify-between">

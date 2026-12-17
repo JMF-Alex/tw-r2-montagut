@@ -4,6 +4,7 @@ import Header from './components/Header'
 import CategorySection from './components/CategorySection'
 import Summary from './components/Summary'
 import { calculateTotals } from './utils/pricing'
+import { checkCompatibility } from './utils/compatibility'
 
 function App() {
   const [selection, setSelection] = useState({})
@@ -33,6 +34,14 @@ function App() {
     [rows],
   )
 
+  const compatibility = useMemo(
+    () =>
+      checkCompatibility(
+        Object.fromEntries(rows.map((row) => [row.category.id, row.item])),
+      ),
+    [rows],
+  )
+
   return (
     <div className="min-h-screen bg-slate-100 text-slate-800">
       <Header />
@@ -47,7 +56,7 @@ function App() {
             />
           ))}
         </div>
-        <Summary rows={rows} totals={totals} />
+        <Summary rows={rows} totals={totals} estimatedPower={compatibility.estimatedPower} />
       </main>
     </div>
   )
