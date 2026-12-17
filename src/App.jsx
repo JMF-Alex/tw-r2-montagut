@@ -4,6 +4,7 @@ import Header from './components/Header'
 import CategorySection from './components/CategorySection'
 import Summary from './components/Summary'
 import SavedConfigs from './components/SavedConfigs'
+import MobileTotalBar from './components/MobileTotalBar'
 import { useLocalStorage } from './hooks/useLocalStorage'
 import { calculateTotals } from './utils/pricing'
 import { checkCompatibility } from './utils/compatibility'
@@ -70,7 +71,7 @@ function App() {
   return (
     <div className="min-h-screen bg-slate-100 text-slate-800">
       <Header />
-      <main className="mx-auto grid max-w-7xl grid-cols-1 gap-6 px-4 py-6 sm:px-6 lg:grid-cols-[1fr_22rem] lg:items-start lg:px-8">
+      <main className="mx-auto grid max-w-7xl grid-cols-1 gap-6 px-4 pb-28 pt-6 sm:px-6 lg:grid-cols-[1fr_22rem] lg:items-start lg:px-8 lg:pb-6">
         <div className="space-y-6">
           <SavedConfigs
             configs={savedConfigs}
@@ -96,6 +97,11 @@ function App() {
           onReset={handleReset}
         />
       </main>
+      <MobileTotalBar
+        total={totals.total}
+        selectedCount={rows.filter((row) => row.item).length}
+        partCount={rows.length}
+      />
     </div>
   )
 }

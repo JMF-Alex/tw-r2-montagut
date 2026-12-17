@@ -6,7 +6,7 @@ function Summary({ rows, totals, compatibility, onReset }) {
   const selectedCount = rows.filter((row) => row.item).length
 
   return (
-    <aside className="rounded-xl bg-white p-5 shadow-sm lg:sticky lg:top-6">
+    <aside id="summary" className="scroll-mt-4 rounded-xl bg-white p-5 shadow-sm lg:sticky lg:top-6">
       <div className="flex items-baseline justify-between">
         <h2 className="text-lg font-semibold">Summary</h2>
         <span className="text-sm text-slate-500">
