@@ -1,0 +1,74 @@
+{
+  "categories": [
+    {
+      "id": "cpu",
+      "label": "Processor",
+      "items": [
+        { "id": "cpu-1", "name": "AMD Ryzen 5 5600", "price": 125, "socket": "AM4", "power": 65, "specs": { "Cores": "6", "Threads": "12", "Base clock": "3.5 GHz" } },
+        { "id": "cpu-2", "name": "AMD Ryzen 7 7700X", "price": 285, "socket": "AM5", "power": 105, "specs": { "Cores": "8", "Threads": "16", "Base clock": "4.5 GHz" } },
+        { "id": "cpu-3", "name": "Intel Core i5-13400F", "price": 190, "socket": "LGA1700", "power": 65, "specs": { "Cores": "10", "Threads": "16", "Base clock": "2.5 GHz" } },
+        { "id": "cpu-4", "name": "Intel Core i7-14700K", "price": 395, "socket": "LGA1700", "power": 125, "specs": { "Cores": "20", "Threads": "28", "Base clock": "3.4 GHz" } }
+      ]
+    },
+    {
+      "id": "motherboard",
+      "label": "Motherboard",
+      "items": [
+        { "id": "mb-1", "name": "MSI B550 Gaming Plus", "price": 115, "socket": "AM4", "power": 40, "specs": { "Chipset": "B550", "Format": "ATX", "Memory": "DDR4" } },
+        { "id": "mb-2", "name": "ASUS TUF Gaming B650-Plus", "price": 190, "socket": "AM5", "power": 45, "specs": { "Chipset": "B650", "Format": "ATX", "Memory": "DDR5" } },
+        { "id": "mb-3", "name": "Gigabyte B760M DS3H", "price": 105, "socket": "LGA1700", "power": 35, "specs": { "Chipset": "B760", "Format": "Micro-ATX", "Memory": "DDR4" } },
+        { "id": "mb-4", "name": "ASUS ROG Strix Z790-E", "price": 380, "socket": "LGA1700", "power": 50, "specs": { "Chipset": "Z790", "Format": "ATX", "Memory": "DDR5" } }
+      ]
+    },
+    {
+      "id": "ram",
+      "label": "Memory (RAM)",
+      "items": [
+        { "id": "ram-1", "name": "Corsair Vengeance 16 GB", "price": 45, "power": 10, "specs": { "Capacity": "2 x 8 GB", "Type": "DDR4", "Speed": "3200 MHz" } },
+        { "id": "ram-2", "name": "Kingston Fury 32 GB", "price": 85, "power": 10, "specs": { "Capacity": "2 x 16 GB", "Type": "DDR4", "Speed": "3600 MHz" } },
+        { "id": "ram-3", "name": "G.Skill Trident Z5 32 GB", "price": 135, "power": 12, "specs": { "Capacity": "2 x 16 GB", "Type": "DDR5", "Speed": "6000 MHz" } },
+        { "id": "ram-4", "name": "Corsair Dominator 64 GB", "price": 245, "power": 15, "specs": { "Capacity": "2 x 32 GB", "Type": "DDR5", "Speed": "6400 MHz" } }
+      ]
+    },
+    {
+      "id": "storage",
+      "label": "Storage",
+      "items": [
+        { "id": "sto-1", "name": "Crucial P3 500 GB", "price": 38, "power": 5, "specs": { "Type": "NVMe SSD", "Capacity": "500 GB", "Read speed": "3500 MB/s" } },
+        { "id": "sto-2", "name": "Samsung 980 1 TB", "price": 75, "power": 6, "specs": { "Type": "NVMe SSD", "Capacity": "1 TB", "Read speed": "3500 MB/s" } },
+        { "id": "sto-3", "name": "WD Black SN850X 2 TB", "price": 145, "power": 8, "specs": { "Type": "NVMe SSD", "Capacity": "2 TB", "Read speed": "7300 MB/s" } },
+        { "id": "sto-4", "name": "Seagate Barracuda 2 TB", "price": 55, "power": 10, "specs": { "Type": "HDD", "Capacity": "2 TB", "Speed": "7200 RPM" } }
+      ]
+    },
+    {
+      "id": "gpu",
+      "label": "Graphics Card",
+      "items": [
+        { "id": "gpu-1", "name": "NVIDIA GeForce RTX 4060", "price": 305, "power": 115, "specs": { "Memory": "8 GB GDDR6", "Boost clock": "2460 MHz", "Ports": "HDMI, 3x DP" } },
+        { "id": "gpu-2", "name": "AMD Radeon RX 7700 XT", "price": 420, "power": 245, "specs": { "Memory": "12 GB GDDR6", "Boost clock": "2544 MHz", "Ports": "HDMI, 3x DP" } },
+        { "id": "gpu-3", "name": "NVIDIA GeForce RTX 4070 Super", "price": 620, "power": 220, "specs": { "Memory": "12 GB GDDR6X", "Boost clock": "2475 MHz", "Ports": "HDMI, 3x DP" } },
+        { "id": "gpu-4", "name": "NVIDIA GeForce RTX 4090", "price": 1850, "power": 450, "specs": { "Memory": "24 GB GDDR6X", "Boost clock": "2520 MHz", "Ports": "HDMI, 3x DP" } }
+      ]
+    },
+    {
+      "id": "psu",
+      "label": "Power Supply",
+      "items": [
+        { "id": "psu-1", "name": "Corsair CV450", "price": 45, "wattage": 450, "specs": { "Power": "450 W", "Efficiency": "80+ Bronze", "Modular": "No" } },
+        { "id": "psu-2", "name": "Be Quiet! System Power 10 550W", "price": 60, "wattage": 550, "specs": { "Power": "550 W", "Efficiency": "80+ Bronze", "Modular": "No" } },
+        { "id": "psu-3", "name": "Seasonic Focus GX-750", "price": 125, "wattage": 750, "specs": { "Power": "750 W", "Efficiency": "80+ Gold", "Modular": "Full" } },
+        { "id": "psu-4", "name": "Corsair RM1000x", "price": 195, "wattage": 1000, "specs": { "Power": "1000 W", "Efficiency": "80+ Gold", "Modular": "Full" } }
+      ]
+    },
+    {
+      "id": "case",
+      "label": "Case",
+      "items": [
+        { "id": "case-1", "name": "Cooler Master Q300L", "price": 55, "power": 0, "specs": { "Format": "Micro-ATX", "Color": "Black", "Fans": "1 included" } },
+        { "id": "case-2", "name": "NZXT H5 Flow", "price": 95, "power": 0, "specs": { "Format": "ATX Mid Tower", "Color": "White", "Fans": "2 included" } },
+        { "id": "case-3", "name": "Lian Li Lancool 216", "price": 105, "power": 0, "specs": { "Format": "ATX Mid Tower", "Color": "Black", "Fans": "2 included" } },
+        { "id": "case-4", "name": "Fractal Design North", "price": 145, "power": 0, "specs": { "Format": "ATX Mid Tower", "Color": "Charcoal", "Fans": "2 included" } }
+      ]
+    }
+  ]
+}
